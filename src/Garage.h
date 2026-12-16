@@ -5,6 +5,7 @@
  *          the waiting queue and the history linked list.
  *          All user-facing messages are printed from here (not from the containers).
  */
+
 #ifndef GARAGE_H
 #define GARAGE_H
 
@@ -21,13 +22,13 @@ private:
     LinkedList   history;   // finished visits
 
     // --- helpers (private) ---
-    static bool isValidPlate(const char* plate);              // 1-15 chars, letters/digits/dash
-    static void normalizePlate(const char* in, char* out);    // copy + UPPERCASE
-    bool   isPlateInGarage(const char* plate) const;          // searches A, B and the queue
-    bool   placeCar(const Car& c);                            // A -> B (false if both full)
-    double calculateFee(time_t entry, time_t exit) const;     // ceil(hours) * FEE_PER_HOUR, min 1 hour
+    static bool isValidPlate(const char* plate);                        // 1-15 chars, letters/digits/dash
+    static void normalizePlate(const char* in, char* out);              // copy + UPPERCASE
+    bool   isPlateInGarage(const char* plate) const;                    // searches A, B and the queue
+    bool   placeCar(const Car& c);                                      // A -> B (false if both full)
+    double calculateFee(time_t entry, time_t exit) const;               // ceil(hours) * FEE_PER_HOUR, min 1 hour
     bool   removeFromLane(const char* plate, Car& out, int& movedCars); // uses a temporary Stack
-    void   promoteFromQueue();                                // after a spot frees up
+    void   promoteFromQueue();                                          // after a spot frees up
 
 public:
     Garage();

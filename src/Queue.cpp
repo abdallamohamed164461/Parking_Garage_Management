@@ -1,3 +1,8 @@
+/*
+ * File:    Queue.cpp
+ * Author:  Elhosseny
+ * Purpose: Waiting line (FIFO) using a linked-node queue.
+ */
 
 #include "Queue.h"
 #include <iostream>
@@ -152,7 +157,7 @@ void Queue::display() const {
     while (current != nullptr) {
 
         cout << position << " - "
-             << current->data.plate << endl;
+        << current->data.plate << endl;
 
         current = current->next;
         position++;

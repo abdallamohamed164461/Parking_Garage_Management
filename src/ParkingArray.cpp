@@ -1,3 +1,9 @@
+/*
+ * File:    ParkingArray.cpp
+ * Author:  Abdalla
+ * Purpose: Zone A - fixed parking slots using a dynamic array.
+ */
+
 #include "ParkingArray.h"
 #include <iostream>
 #include <cstring>
@@ -128,8 +134,7 @@ void ParkingArray::display() const{
         cout << "All parking slots are empty.\n";
         return;
     }
-    for (int i = 0; i < capacity; i++)
-    {
+    for (int i = 0; i < capacity; i++){
         cout << "Slot " << i << ": ";
         if (occupied[i]){
             cout << slots[i].plate << endl;
