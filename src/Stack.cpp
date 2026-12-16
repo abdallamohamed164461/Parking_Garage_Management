@@ -11,6 +11,9 @@
 
 // makes an empty stack (topIndex = -1 means no cars)
 Stack::Stack(int capacity) {
+    if (capacity < 0) {
+        capacity = 0;
+    }
     this->capacity = capacity;
     data = new Car[capacity];
     topIndex = -1;
@@ -54,6 +57,9 @@ bool Stack::peek(Car& out) const {
 
 // searches for a plate from the top. returns the depth (0 = top) or -1 if not found
 int Stack::findByPlate(const char* plate) const {
+    if (plate == nullptr) {
+    return -1;
+    }
     for (int i = topIndex; i >= 0; i--) {
         if (strcmp(data[i].plate, plate) == 0) {
             return topIndex - i;
