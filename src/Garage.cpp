@@ -8,6 +8,7 @@
 #include "FileManager.h"
 
 #include <iostream>
+#include <fstream>
 #include <iomanip>
 #include <cstring>
 #include <cctype>
@@ -443,17 +444,15 @@ bool Garage::save(const char* filename) const{
 
 
 bool Garage::load(const char* filename){
-    Car car;
-
-    //  A بنفضي الاول زون 
-    for (int i = 0; i < zoneA.getCapacity(); i++){
-        zoneA.removeAt(i, car);
+    // نتأكد الأول إن الملف موجود قبل ما نمسح الداتا اللي في الميموري
+    ifstream checkFile(filename);
+    if (!checkFile.is_open()){
+        cout << "No saved data file found. Starting fresh.\n";
+        return true;
     }
-    // وبقيت الجراج بيفضي بردو
-    zoneB.clear();
-    waiting.clear();
-    history.clear();
-    // بنروح نعمل لود للداتا بتاعتنا كلها تاني
+    checkFile.close();
+
+    // بنروح نعمل لود للداتا بتاعتنا كلها (FileManager::loadAll بتفضي الأماكن الأول)
     if (FileManager::loadAll(filename, zoneA, zoneB, waiting, history)){
         cout << "Data loaded successfully." << "\n";
         return true;
