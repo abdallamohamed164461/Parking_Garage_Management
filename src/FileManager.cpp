@@ -9,6 +9,7 @@
 #include <iomanip>
 #include <string>
 #include <cstring>
+#include <cstdio>
 using namespace std;
 
 // بتتأكد إن اللوحة سليمة: من 1 لـ 15 حرف، حروف كبيرة وأرقام وشرطة بس
@@ -51,15 +52,17 @@ static bool failLoad(ParkingArray &zoneA, Stack &zoneB,
     return false;
 }
 
-// بتكتب حالة الجراج كلها في ملف نصي، وبترجع false لو الملف مفتحش
+// بتكتب حالة الجراج كلها في ملف نصي، وبترجع false لو الملف مفتحش أو الكتابة فشلت
 bool FileManager::saveAll(const char *filename,
                           const ParkingArray &zoneA,
                           const Stack &zoneB,
                           const Queue &waiting,
                           const LinkedList &history)
 {
-    ofstream out(filename); // بنفتح الملف للكتابة
-    if (!out.is_open())     // لو مفتحش
+    // بنكتب في ملف مؤقت الأول عشان لو حصلت مشكلة الملف القديم ما يبوظش
+    string tempFile = string(filename) + ".tmp";
+    ofstream out(tempFile.c_str()); // بنفتح الملف المؤقت للكتابة
+    if (!out.is_open())             // لو مفتحش
         return false;
 
     Car c;         // عربية مؤقتة بنقرا فيها من الهياكل
@@ -99,7 +102,26 @@ bool FileManager::saveAll(const char *filename,
             << r.fee << " " << r.zone << endl; // اللوحة ووقت الدخول والخروج والأجرة والـ zone
     }
 
+    out.flush();
+    if (out.fail()) // نتأكد إن الكتابة كلها تمت من غير أخطاء
+    {
+        out.close();
+        remove(tempFile.c_str());
+        return false;
+    }
+
     out.close(); // نقفل الملف
+    if (out.fail())
+    {
+        remove(tempFile.c_str());
+        return false;
+    }
+
+    // نبدّل الملف القديم بالملف المؤقت الجديد
+    remove(filename);
+    if (rename(tempFile.c_str(), filename) != 0)
+        return false;
+
     return true;
 }
 
