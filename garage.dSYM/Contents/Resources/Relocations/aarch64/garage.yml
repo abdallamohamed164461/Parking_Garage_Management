@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/abdallamohamed/Desktop/Parking_Garage_Management/garage'
+relocations:     []
+...
