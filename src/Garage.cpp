@@ -115,7 +115,7 @@ bool Garage::placeCar(const Car& c){
 
     if (zoneA.park(c, slotIndex)){
         cout << "Car " << c.plate
-            << " parked in Zone A, slot " << slotIndex << endl;
+            << " parked in Zone A, slot " << slotIndex << "\n";
 
         return true;
     }
@@ -202,7 +202,7 @@ void Garage::promoteFromQueue(){
         car.entryTime = time(nullptr); // نحسب وقت بقا الشغل شغل 
 
         cout<< "Car " << car.plate
-            << " is leaving the waiting line." << endl;
+            << " is leaving the waiting line." << "\n";
 
         placeCar(car);
     }
@@ -212,7 +212,7 @@ void Garage::promoteFromQueue(){
 bool Garage::parkCar(const char* plateInput){
     // Check the plate.
     if (!isValidPlate(plateInput)){
-        cout << "Invalid plate." << endl;
+        cout << "Invalid plate." << "\n";
         return false;
     }
 
@@ -222,7 +222,7 @@ bool Garage::parkCar(const char* plateInput){
 
     // Check for duplicate cars.
     if (isPlateInGarage(car.plate)){
-        cout << "This car already exists." << endl;
+        cout << "This car already exists." << "\n";
         return false;
     }
 
@@ -246,13 +246,10 @@ return false;
 }
 
 
-// ================= REMOVE CAR =================
 
-bool Garage::removeCar(const char* plateInput)
-{
-    if (!isValidPlate(plateInput))
-    {
-        cout << "Invalid plate." << endl;
+bool Garage::removeCar(const char* plateInput){
+    if (!isValidPlate(plateInput)){ // لو مش موجده اصلا
+        cout << "Invalid plate." << "\n";
         return false;
     }
 
@@ -266,92 +263,67 @@ bool Garage::removeCar(const char* plateInput)
     int movedCars = 0;
 
     // Search in Zone A.
-    if (zoneA.removeByPlate(plate, car))
-    {
+    if (zoneA.removeByPlate(plate, car)){
         zone = 'A';
-    }
-
-    // Search in Zone B.
-    else if (removeFromLane(plate, car, movedCars))
-    {
+    }else if (removeFromLane(plate, car, movedCars)){
         zone = 'B';
-    }
-
-    // Search in waiting line.
-    else if (waiting.removeByPlate(plate, car))
-    {
+    }else if (waiting.removeByPlate(plate, car)){
         zone = 'Q';
-    }
-
-    else
-    {
-        cout << "Car not found." << endl;
-        return false;
+    }else{
+        cout << "Car not found." << "\n";
+            return false;
     }
 
     // Create history record.
     Record record;
-
+    // بناخد كوبي من اسم العربيه
     strcpy(record.plate, car.plate);
 
     record.entryTime = car.entryTime;
     record.exitTime = time(nullptr);
     record.zone = zone;
 
-    if (zone == 'Q')
-    {
+    if (zone == 'Q'){ // كدا هو مدخلش الجراج اصلا 
         record.fee = 0;
-    }
-    else
-    {
+    }else{            // هنا بنحسب الفلوس 
         record.fee = calculateFee(record.entryTime, record.exitTime);
     }
 
     // Add the record to history.
-    if (!history.append(record))
-    {
-        cout << "Could not save history record." << endl;
+    if (!history.append(record)){
+        cout << "Could not save history record." << "\n";
     }
 
     // Print receipt.
-    cout << "\n========== RECEIPT ==========" << endl;
+    cout<< "\n========== RECEIPT ==========" << "\n";
+    cout<< "Plate: " << record.plate << "\n";
+    cout<< "Zone: " << zone << "\n";
+    cout<< "Entry time: " << ctime(&record.entryTime);
+    cout<< "Exit time: " << ctime(&record.exitTime);
+    cout<< "Fee: " << fixed << setprecision(2)
+        << record.fee << "\n";
+    cout<<"نورتنا ي محترم ، هستناك تاني " << "\n";
+    cout << "=============================" << "\n";
 
-    cout << "Plate: " << record.plate << endl;
-
-    cout << "Zone: " << zone << endl;
-
-    cout << "Entry time: " << ctime(&record.entryTime);
-
-    cout << "Exit time: " << ctime(&record.exitTime);
-
-    cout << "Fee: " << fixed << setprecision(2)
-         << record.fee << endl;
-
-    cout << "=============================" << endl;
-
-    if (zone == 'B' && movedCars > 0)
-    {
-        cout << movedCars
-             << " cars were moved to let this car out." << endl;
+    if (zone == 'B' && movedCars > 0){
+        cout<< movedCars
+            << " cars were moved to let this car out." << "\n";
     }
 
     // Promote a waiting car if a real parking space is free.
-    if (zone != 'Q')
-    {
+    if (zone != 'Q'){
         promoteFromQueue();
     }
 
-    return true;
+return true;
 }
 
 
-// ================= SEARCH CAR =================
 
-void Garage::searchCar(const char* plateInput) const
-{
-    if (!isValidPlate(plateInput))
-    {
-        cout << "Invalid plate." << endl;
+
+void Garage::searchCar(const char* plateInput) const{
+    if (!isValidPlate(plateInput)){
+        cout << "Invalid plate." << "\n";
         return;
     }
 
@@ -363,62 +335,53 @@ void Garage::searchCar(const char* plateInput) const
 
     position = zoneA.findByPlate(plate);
 
-    if (position != -1)
-    {
-        cout << "Car found in Zone A, slot "
-             << position << endl;
+    if (position != -1){
+        cout<< "Car found in Zone A, slot "
+            << position << "\n";
         return;
     }
 
     position = zoneB.findByPlate(plate);
 
-    if (position != -1)
-    {
-        cout << "Car found in Zone B." << endl;
-        cout << position << " cars are in front of it." << endl;
+    if (position != -1){
+        cout << "Car found in Zone B." << "\n";
+        cout << position << " cars are in front of it." << "\n";
         return;
     }
 
     position = waiting.findByPlate(plate);
 
-    if (position != -1)
-    {
+    if (position != -1){
         cout << "Car found in waiting line, position "
-             << position + 1 << endl;
+             << position + 1 << "\n"; //  علشان هو بيعد من ٠ فزودت ١
         return;
     }
-
-    cout << "Car not found." << endl;
+    // دا طبعا لو ملقهاش فكل الجراج 
+    cout << "Car not found." << "\n";
 }
 
 
-// ================= DISPLAY =================
 
-void Garage::displayAll() const
-{
-    cout << "\n===== ZONE A =====" << endl;
+void Garage::displayAll() const{
+    cout << "\n===== ZONE A =====" << "\n";
     zoneA.display();
 
-    cout << "\n===== ZONE B =====" << endl;
+    cout << "\n===== ZONE B =====" << "\n";
     zoneB.display();
 
-    cout << "\n===== WAITING LINE =====" << endl;
+    cout << "\n===== WAITING LINE =====" << "\n";
     waiting.display();
 }
 
 
-void Garage::displayHistory() const
-{
+void Garage::displayHistory() const{
     history.display();
 }
 
 
-// Search for previous visits.
-void Garage::searchHistory(const char* plateInput) const
-{
-    if (!isValidPlate(plateInput))
-    {
-        cout << "Invalid plate." << endl;
+void Garage::searchHistory(const char* plateInput) const{
+    if (!isValidPlate(plateInput)){
+        cout << "Invalid plate." << "\n";
         return;
     }
 
@@ -428,94 +391,74 @@ void Garage::searchHistory(const char* plateInput) const
 
     int result = history.search(plate);
 
-    if (result == 0)
-    {
-        cout << "No history found." << endl;
+    if (result == 0){
+        cout << "No history found." << "\n";
     }
 }
 
-
-// Delete a history record.
-bool Garage::deleteHistoryRecord(int index)
-{
-    if (history.removeAt(index))
-    {
-        cout << "History record deleted." << endl;
+bool Garage::deleteHistoryRecord(int index){
+    if (history.removeAt(index)){
+        cout << "History record deleted." << "\n";
         return true;
     }
-
-    cout << "Invalid record index." << endl;
+    cout << "Invalid record index." << "\n";
     return false;
 }
 
+void Garage::showStatistics() const{
+    cout << "\n===== GARAGE STATISTICS =====" << "\n";
 
-// ================= STATISTICS =================
+    cout<< "Zone A: "
+        << zoneA.size() << "/"
+        << zoneA.getCapacity() << "\n";
 
-void Garage::showStatistics() const
-{
-    cout << "\n===== GARAGE STATISTICS =====" << endl;
+    cout<< "Zone B: "
+        << zoneB.size() << "/"
+        << zoneB.getCapacity() << "\n";
 
-    cout << "Zone A: "
-         << zoneA.size() << "/"
-         << zoneA.getCapacity() << endl;
-
-    cout << "Zone B: "
-         << zoneB.size() << "/"
-         << zoneB.getCapacity() << endl;
-
-    cout << "Waiting: "
-         << waiting.size() << "/"
-         << waiting.getCapacity() << endl;
+    cout<< "Waiting: "
+        << waiting.size() << "/"
+        << waiting.getCapacity() << "\n";
 
     cout << "Finished visits: "
-         << history.size() << endl;
+        << history.size() << "\n";
 
-    cout << "Total revenue: "
-         << fixed << setprecision(2)
-         << history.totalRevenue() << endl;
+    cout<< "Total revenue: " // الفلوس ي ريس
+        << fixed << setprecision(2)
+        << history.totalRevenue() << "\n";
+    cout<< "MSA " <<"\n";
 
-    cout << "=============================" << endl;
+    cout << "=============================" << "\n";
 }
 
 
-// ================= SAVE =================
-
-bool Garage::save(const char* filename) const
-{
-    if (FileManager::saveAll(filename, zoneA, zoneB, waiting, history))
-    {
-        cout << "Data saved successfully." << endl;
+bool Garage::save(const char* filename) const{
+    if (FileManager::saveAll(filename, zoneA, zoneB, waiting, history)){
+        cout << "Data saved successfully." << "\n";
         return true;
     }
-
-    cout << "Error saving data." << endl;
+    cout << "Error saving data." << "\n";
     return false;
 }
 
 
-// ================= LOAD =================
-
-bool Garage::load(const char* filename)
-{
+bool Garage::load(const char* filename){
     Car car;
 
-    // Clear Zone A.
-    for (int i = 0; i < zoneA.getCapacity(); i++)
-    {
+    //  A بنفضي الاول زون 
+    for (int i = 0; i < zoneA.getCapacity(); i++){
         zoneA.removeAt(i, car);
     }
-
-    // Clear the other structures.
+    // وبقيت الجراج بيفضي بردو
     zoneB.clear();
     waiting.clear();
     history.clear();
-
-    if (FileManager::loadAll(filename, zoneA, zoneB, waiting, history))
-    {
-        cout << "Data loaded successfully." << endl;
+    // بنروح نعمل لود للداتا بتاعتنا كلها تاني
+    if (FileManager::loadAll(filename, zoneA, zoneB, waiting, history)){
+        cout << "Data loaded successfully." << "\n";
         return true;
     }
 
-    cout << "Error loading data." << endl;
+    cout << "Error loading data." << "\n";
     return false;
 }
