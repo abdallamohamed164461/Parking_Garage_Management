@@ -547,12 +547,12 @@ The application provides an interactive console menu:
 
 Developed collaboratively as part of a Data Structures course.
 
-| Team Member | Responsibility |
-|---|---|
-| Abdalla Mohamed | Main, Garage Integration & Parking Array |
-| Hussin Antar | Stack |
-| Ahmed Elhosseny | Queue |
-| Ahmed hussin | Linked List & File Manager |
+| Team Member | Code | Responsibility |
+|---|---|---|
+| Abdalla Mohamed Abdalla | 25140323 | Main, Garage Integration & Parking Array |
+| Hussin Antar Hussin | 25140410 | Stack |
+| Ahmed Elhossieny Ezzat | 25140336 | Queue |
+| Ahmed Hussien Shehata | 25140042 | Linked List & File Manager |
 
 
 
